@@ -1,0 +1,35 @@
+{
+  "port": 8090,
+  "host": "0.0.0.0",
+  "maxHeaderSize": 8192,
+  "maxBodySize": 1048576,
+  "maxRequestSize": 2097152,
+  "staticAssetsRootPath": "{{filesDir}}/dist",
+  "staticAssetsOptions": {
+    "index": "index.html"
+  },
+  "swaggerPath": "/swagger",
+  "swaggerOptions": {
+    "title": "WebServer API",
+    "version": "1.0.0",
+    "description": "鸿蒙 NestJS 风格 WebServer API 文档"
+  },
+  "webSocketOptions": {
+    "maxFrameSize": 1048576,
+    "heartbeatInterval": 30000,
+    "idleTimeout": 120000
+  },
+  "cors": {
+    "origin": true,
+    "credentials": true,
+    "allowedHeaders": ["Content-Type", "Authorization"],
+    "exposedHeaders": ["X-Request-Id"],
+    "maxAge": 86400
+  },
+  "logger": {
+    "format": "json",
+    "includeTimestamp": true
+  },
+  "metricsEnabled": true,
+  "metricsPath": "/metrics"
+}

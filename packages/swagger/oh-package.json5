@@ -1,0 +1,11 @@
+{
+  "name": "@firefly/swagger",
+  "version": "1.0.0",
+  "description": "Firefly WebServer Swagger module: OpenAPI 3.0 document generation + Swagger UI",
+  "main": "Index.ets",
+  "author": "",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "@firefly/core": "file:../core"
+  }
+}

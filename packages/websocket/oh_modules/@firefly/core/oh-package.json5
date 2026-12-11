@@ -1,0 +1,9 @@
+{
+  "name": "@firefly/core",
+  "version": "1.0.0",
+  "description": "Firefly WebServer core: DI container, router, HTTP parser, server runtime",
+  "main": "Index.ets",
+  "author": "",
+  "license": "Apache-2.0",
+  "dependencies": {}
+}

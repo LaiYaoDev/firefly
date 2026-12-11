@@ -1,0 +1,11 @@
+{
+  "name": "@firefly/orm",
+  "version": "1.0.0",
+  "description": "Firefly WebServer ORM module: relationalStore Entity/Repository",
+  "main": "Index.ets",
+  "author": "",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "@firefly/core": "file:../core"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "module": {
+    "name": "websocket",
+    "type": "har",
+    "deviceTypes": [
+      "default",
+      "tablet"
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "@firefly/jwt",
+  "version": "1.0.0",
+  "description": "Firefly WebServer JWT module: HMAC-SHA256 sign/verify + auth guard",
+  "main": "Index.ets",
+  "author": "",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "@firefly/core": "file:../core"
+  }
+}

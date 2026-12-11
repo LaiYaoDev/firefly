@@ -1,0 +1,16 @@
+{
+  "name": "entry",
+  "version": "1.0.0",
+  "description": "Please describe the basic information.",
+  "main": "",
+  "author": "",
+  "license": "",
+  "dependencies": {
+    "@firefly/core": "file:../packages/core",
+    "@firefly/websocket": "file:../packages/websocket",
+    "@firefly/swagger": "file:../packages/swagger",
+    "@firefly/orm": "file:../packages/orm",
+    "@firefly/jwt": "file:../packages/jwt"
+  }
+}
+
