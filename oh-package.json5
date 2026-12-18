@@ -1,7 +1,17 @@
 {
   "modelVersion": "6.0.2",
-  "description": "Please describe the basic information.",
+  "description": "Firefly —— 鸿蒙 NestJS 风格 WebServer 框架（多包工程）",
   "dependencies": {
+  },
+  // 本地开发用：将已改为 semver 的 @firefly/* 依赖重定向到本地包路径。
+  // 发布到中心仓时各子包 oh-package.json5 中的依赖不受影响（overrides 仅工程级生效）。
+  // 若使用 OHPM 5.0.0 之前的版本不支持 overrides，请暂时将子包依赖改回 file: 形式。
+  "overrides": {
+    "@firefly/core": "file:packages/core",
+    "@firefly/websocket": "file:packages/websocket",
+    "@firefly/swagger": "file:packages/swagger",
+    "@firefly/orm": "file:packages/orm",
+    "@firefly/jwt": "file:packages/jwt"
   },
   "devDependencies": {
     "@ohos/hypium": "1.0.25",

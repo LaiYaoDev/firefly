@@ -2,6 +2,12 @@
 
 Firefly WebServer 的 ORM 模块（HAR），基于 `@kit.ArkData` 的 `relationalStore`（SQLite），提供 Entity / Repository 模式。
 
+## 安装
+
+```bash
+ohpm i @firefly/orm
+```
+
 ## 内容
 
 - **装饰器**：`@Entity(tableName)`、`@Column(options?)`、`@PrimaryKey()`、`@AutoIncrement()`

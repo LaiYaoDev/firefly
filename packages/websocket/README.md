@@ -2,6 +2,12 @@
 
 Firefly WebServer 的 WebSocket 模块（HAR），实现 RFC 6455 服务端。
 
+## 安装
+
+```bash
+ohpm i @firefly/websocket
+```
+
 ## 内容
 
 - **协议层**：`WebSocketProtocol` — 握手（SHA-1 + Base64）、帧编解码、分片重组、UTF-8 校验

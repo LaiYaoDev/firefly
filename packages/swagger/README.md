@@ -2,6 +2,12 @@
 
 Firefly WebServer 的 Swagger 模块（HAR），基于装饰器元数据生成 OpenAPI 3.0 文档与 Swagger UI。
 
+## 安装
+
+```bash
+ohpm i @firefly/swagger
+```
+
 ## 内容
 
 - **生成器**：`generateSwaggerDocument(module, options)` — 扫描 `@Controller` 路由与元数据生成 OpenAPI JSON；`buildSwaggerUIHtml(jsonUrl)` — 独立 HTML 页面

@@ -2,6 +2,12 @@
 
 Firefly WebServer 的 JWT 模块（HAR），HMAC-SHA256 手写实现，零外部依赖。
 
+## 安装
+
+```bash
+ohpm i @firefly/jwt
+```
+
 ## 内容
 
 - **JwtService**：`sign(payload, options?)` / `verify(token, options?)` / `decode(token)`；强制校验 `alg === 'HS256'`，拒绝 `alg: none` 与算法切换攻击

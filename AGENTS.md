@@ -140,6 +140,50 @@ new WebSocketServer({
   - `@kit.AbilityKit` / `@kit.ArkUI` — Ability 生命周期与 UI
 - 测试依赖：`@ohos/hypium`（单元测试）、`@ohos/hamock`（Mock）。
 
+## 发布到 OpenHarmony 三方库中心仓（ohpm）
+
+各子包（`packages/*`）按中心仓规范整理，发布前请确认：
+
+### 包内容规范（中心仓强制要求）
+
+每个子包根目录必须包含 4 个文件，缺失会导致上架审核失败：
+
+| 文件 | 要求 |
+|------|------|
+| `oh-package.json5` | 必填字段：`name`、`version`、`main`、`license`（SPDX 标识，如 `Apache-2.0`） |
+| `README.md` | 非空，描述库功能与用法 |
+| `CHANGELOG.md` | 非空，且必须记录当前发布版本的变更内容 |
+| `LICENSE` | 非空 |
+
+### 依赖规范
+
+- 发布包内的 `oh-package.json5` **禁止 `file:` 依赖**，子包间依赖一律使用 semver（如 `"@firefly/core": "^1.0.0"`）。
+- 本地开发通过**工程级** `oh-package.json5` 的 `overrides` 字段将 `@firefly/*` 重定向到本地路径（`file:packages/xxx`），发布行为不影响包内依赖声明。
+- 工程级 `overrides` 需要 **OHPM 5.0.0+**（DevEco Studio 5.0+ 内置）。旧版 ohpm 不支持时，需临时将子包依赖改回 `file:` 形式构建，发布前再改回 semver。
+- `name` 规范：`@group/packagename`，group 小写字母开头；packagename 不得以 `.`、`-`、`_` 结尾。`@firefly/*` 命名已合规。
+
+### 发布流程
+
+1. 在 [OpenHarmony 三方库中心仓](https://ohpm.openharmony.cn) 注册账号并完成认证。
+2. 生成发布密钥并配置 ohpmrc：
+   ```bash
+   ssh-keygen -m PEM -t RSA -b 4096 -f ~/.ssh_ohpm/mykey
+   ohpm config set key_path ~/.ssh_ohpm/mykey
+   # 将公钥上传至中心仓「认证管理」，并配置 publish_registry / 发布码
+   ```
+3. 修改子包依赖为 semver 并执行 `ohpm install --all` 刷新 oh_modules。
+4. 按依赖顺序构建 HAR：**先 `@firefly/core`，再 websocket / swagger / orm / jwt**：
+   ```bash
+   hvigorw --mode module -p module=core@default -p product=default assembleHar
+   hvigorw --mode module -p module=websocket@default -p product=default assembleHar
+   # ... 其余子包同理
+   ```
+5. 发布（名称+版本一旦被占用不可复用，请谨慎定版本号）：
+   ```bash
+   ohpm publish <har 路径>
+   ```
+6. 中心仓审核通过后包才可被搜索安装。后续版本升级需同步更新 `version` 与 `CHANGELOG.md`。
+
 ## 设计文档
 
 `docs/DESIGN.md` 包含完整的框架架构图、请求处理流程、装饰器设计、执行链顺序和扩展点说明。修改框架行为前应先查阅。

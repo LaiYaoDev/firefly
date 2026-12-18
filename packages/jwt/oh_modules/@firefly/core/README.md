@@ -2,6 +2,12 @@
 
 Firefly WebServer 框架核心（HAR）。提供装饰器驱动的 HTTP 服务端运行时，对齐 NestJS 核心范式。
 
+## 安装
+
+```bash
+ohpm i @firefly/core
+```
+
 ## 内容
 
 - **IoC 容器**：`Container`，`@Injectable` / `@Inject(token)`，支持 Constructor/Property 注入与循环依赖检测

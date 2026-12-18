@@ -3,9 +3,19 @@
   "version": "1.0.0",
   "description": "Firefly WebServer Swagger module: OpenAPI 3.0 document generation + Swagger UI",
   "main": "Index.ets",
-  "author": "",
+  "author": {
+    "name": "firefly",
+    "email": "1083752011@qq.com"
+  },
+  "repository": "https://github.com/firefly-harmony/firefly",
   "license": "Apache-2.0",
+  "keywords": [
+    "swagger",
+    "openapi",
+    "api-docs",
+    "harmonyos"
+  ],
   "dependencies": {
-    "@firefly/core": "file:../core"
+    "@firefly/core": "^1.0.0"
   }
 }

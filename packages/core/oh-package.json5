@@ -3,7 +3,20 @@
   "version": "1.0.0",
   "description": "Firefly WebServer core: DI container, router, HTTP parser, server runtime",
   "main": "Index.ets",
-  "author": "",
+  "author": {
+    "name": "firefly",
+    "email": "1083752011@qq.com"
+  },
+  "repository": "https://github.com/firefly-harmony/firefly",
   "license": "Apache-2.0",
+  "keywords": [
+    "webserver",
+    "http",
+    "nestjs",
+    "ioc",
+    "decorator",
+    "router",
+    "harmonyos"
+  ],
   "dependencies": {}
 }
