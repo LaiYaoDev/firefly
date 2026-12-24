@@ -7,7 +7,7 @@
     "name": "firefly",
     "email": "1083752011@qq.com"
   },
-  "repository": "https://github.com/firefly-harmony/firefly",
+  "repository": "https://github.com/LaiYaoDev/firefly/tree/main/packages/core",
   "license": "Apache-2.0",
   "keywords": [
     "webserver",
