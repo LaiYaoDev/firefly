@@ -1,5 +1,7 @@
 /node_modules
 oh_modules/
+# 本地一键发布脚本，不提交
+/scripts/publish-hars.ps1
 /local.properties
 /.idea
 /.claude
