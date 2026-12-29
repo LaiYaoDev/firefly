@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.1] - 2026-12-18
+
+### Changed
+
+- 兼容 API 11：最低支持版本从 API 12 降至 API 11
+- `util.TextDecoder.decodeToString()` 替换为 API 11 可用的 `decode()`（Base64Url 解码）
+
 ## [1.0.0] - 2026-12-18
 
 ### Added

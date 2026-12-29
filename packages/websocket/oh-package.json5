@@ -1,6 +1,6 @@
 {
   "name": "@firefly/websocket",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Firefly WebServer WebSocket module: RFC 6455 server, gateway decorators",
   "main": "Index.ets",
   "author": {
