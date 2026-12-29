@@ -86,7 +86,7 @@ export default class EntryAbility extends UIAbility {
     try {
       const uint8Array: Uint8Array = this.context.resourceManager.getRawFileContentSync('server.config.json');
       const decoder: util.TextDecoder = util.TextDecoder.create('utf-8');
-      const text: string = decoder.decodeToString(uint8Array);
+      const text: string = decoder.decode(uint8Array);
       const config: FireflyServerConfig = JSON.parse(text) as FireflyServerConfig;
 
       if (config.staticAssetsRootPath) {

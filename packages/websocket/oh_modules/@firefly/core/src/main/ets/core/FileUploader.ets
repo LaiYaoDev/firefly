@@ -122,7 +122,7 @@ export function parseMultipart(
     const body: Uint8Array = stripTrailingCrLf(bodyBytes);
 
     const headerDecoder: util.TextDecoder = util.TextDecoder.create('utf-8');
-    const headerText: string = headerDecoder.decodeToString(headerBytes);
+    const headerText: string = headerDecoder.decode(headerBytes);
 
     const dispositionMatch: RegExpExecArray | null =
       /Content-Disposition:\s*form-data;\s*name="([^"]+)"(?:;\s*filename="([^"]+)")?/i.exec(headerText);
@@ -160,7 +160,7 @@ export function parseMultipart(
       files.push(file);
     } else {
       const valueDecoder: util.TextDecoder = util.TextDecoder.create('utf-8');
-      fields[fieldname] = valueDecoder.decodeToString(body);
+      fields[fieldname] = valueDecoder.decode(body);
     }
   }
 

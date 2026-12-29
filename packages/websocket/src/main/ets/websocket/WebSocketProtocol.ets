@@ -206,7 +206,7 @@ export function validateFrame(frame: WsFrame, expectContinuation: boolean): numb
 export function isValidUTF8(bytes: Uint8Array): boolean {
   const decoder: util.TextDecoder = util.TextDecoder.create('utf-8', { fatal: true } as ESObject);
   try {
-    decoder.decodeToString(bytes);
+    decoder.decode(bytes);
     return true;
   } catch (e) {
     return false;

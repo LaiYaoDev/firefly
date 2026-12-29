@@ -71,7 +71,7 @@ export default function httpParserTest() {
       };
       const responseBuffer: ArrayBuffer = buildResponse(res);
       const decoder: util.TextDecoder = util.TextDecoder.create('utf-8');
-      const text: string = decoder.decodeToString(new Uint8Array(responseBuffer));
+      const text: string = decoder.decode(new Uint8Array(responseBuffer));
       expect(text.indexOf('Injection')).assertEqual(-1);
       expect(text.indexOf('value\r\nInjection')).assertEqual(-1);
     });
@@ -85,7 +85,7 @@ export default function httpParserTest() {
       };
       const responseBuffer: ArrayBuffer = buildResponse(res);
       const decoder: util.TextDecoder = util.TextDecoder.create('utf-8');
-      const text: string = decoder.decodeToString(new Uint8Array(responseBuffer));
+      const text: string = decoder.decode(new Uint8Array(responseBuffer));
       expect(text.indexOf('Content-Length: 4')).assertLarger(0);
     });
 

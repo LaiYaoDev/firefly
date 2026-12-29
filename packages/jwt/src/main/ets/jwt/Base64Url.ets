@@ -32,7 +32,7 @@ export function base64UrlDecode(str: string): string {
   const base64: string = str.replace(/-/g, '+').replace(/_/g, '/') + padding;
   const buffer: ArrayBuffer = base64ToArrayBuffer(base64);
   const decoder: ESObject = util.TextDecoder.create('utf-8');
-  return decoder.decodeToString(new Uint8Array(buffer));
+  return decoder.decode(new Uint8Array(buffer));
 }
 
 export function base64UrlDecodeToBuffer(str: string): ArrayBuffer {

@@ -40,7 +40,7 @@ export function tryParseRequest(buffer: ArrayBuffer, options?: ParseOptions): Pa
   // 2. Decode only the header bytes
   const headerDecoder: util.TextDecoder = util.TextDecoder.create('utf-8');
   const headerBytes: Uint8Array = data.slice(0, headerEnd);
-  const head: string = headerDecoder.decodeToString(headerBytes);
+  const head: string = headerDecoder.decode(headerBytes);
 
   // 3. Parse request line
   const lines: string[] = head.split('\r\n');
@@ -101,7 +101,7 @@ export function tryParseRequest(buffer: ArrayBuffer, options?: ParseOptions): Pa
 
   // 7. Decode body text only when needed
   const bodyText: string = parsedBodyBuffer.byteLength > 0
-    ? headerDecoder.decodeToString(new Uint8Array(parsedBodyBuffer))
+    ? headerDecoder.decode(new Uint8Array(parsedBodyBuffer))
     : '';
 
   if (bodyText.length > maxBodySize) {
@@ -342,7 +342,7 @@ function tryParseChunkedBody(buffer: ArrayBuffer, maxBodySize: number): ChunkedP
     }
 
     const sizeBytes: Uint8Array = data.slice(offset, lineEnd);
-    const sizeText: string = sizeDecoder.decodeToString(sizeBytes).trim();
+    const sizeText: string = sizeDecoder.decode(sizeBytes).trim();
     const chunkSize: number = parseInt(sizeText, 16);
 
     if (isNaN(chunkSize) || chunkSize < 0) {

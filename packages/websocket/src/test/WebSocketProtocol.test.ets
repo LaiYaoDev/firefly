@@ -80,7 +80,7 @@ export default function webSocketProtocolTest() {
       expect(frame!.opcode).assertEqual(WsOpcode.TEXT);
       expect(frame!.mask).assertEqual(true);
       const decoder: util.TextDecoder = util.TextDecoder.create('utf-8');
-      const text: string = decoder.decodeToString(frame!.payload);
+      const text: string = decoder.decode(frame!.payload);
       expect(text).assertEqual('hello');
     });
 
@@ -120,7 +120,7 @@ export default function webSocketProtocolTest() {
       expect(frame!.opcode).assertEqual(WsOpcode.TEXT);
       expect(frame!.mask).assertEqual(false);
       const decoder: util.TextDecoder = util.TextDecoder.create('utf-8');
-      expect(decoder.decodeToString(frame!.payload)).assertEqual('hello');
+      expect(decoder.decode(frame!.payload)).assertEqual('hello');
     });
 
     it('should decode 126 extended length frame', 0, () => {
@@ -174,7 +174,7 @@ export default function webSocketProtocolTest() {
       const code: number = (frame!.payload[0] << 8) | frame!.payload[1];
       expect(code).assertEqual(1000);
       const decoder: util.TextDecoder = util.TextDecoder.create('utf-8');
-      expect(decoder.decodeToString(frame!.payload.slice(2))).assertEqual('normal');
+      expect(decoder.decode(frame!.payload.slice(2))).assertEqual('normal');
     });
 
     it('should validate continuation frames', 0, () => {

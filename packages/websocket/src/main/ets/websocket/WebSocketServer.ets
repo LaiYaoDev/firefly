@@ -286,7 +286,7 @@ export class WebSocketServer {
           return;
         }
         const textDecoder: util.TextDecoder = util.TextDecoder.create('utf-8');
-        const text: string = textDecoder.decodeToString(fullPayload);
+        const text: string = textDecoder.decode(fullPayload);
         let message: WsMessage<ESObject>;
         try {
           message = JSON.parse(text) as WsMessage<ESObject>;
